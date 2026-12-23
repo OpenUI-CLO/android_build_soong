@@ -691,6 +691,12 @@ func runSoong(ctx Context, config Config) {
 			ninjaEnv.Set(qcVar, envFromCfg)
 		}
 
+		for _, goMemVar := range []string{"GOMEMLIMIT", "GOGC"} {
+			if v, ok := config.Environment().Get(goMemVar); ok && v != "" {
+				ninjaEnv.Set(goMemVar, v)
+			}
+		}
+
 		cmd.Environment = &ninjaEnv
 		cmd.Sandbox = soongSandbox
 		cmd.RunAndStreamOrFatal()
